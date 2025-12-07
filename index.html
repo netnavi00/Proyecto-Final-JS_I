@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Presupuesto</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body onload="cargarApp()"> 
+
+    <div class="cabecero">
+        <div class="presupuesto">
+            <div class="presupuesto_titulo">
+                Presupuesto Disponible
+            </div>
+
+            <div class="presupuesto_valor" id="presupuesto">+ 0,00</div>
+
+            <div class="presupuesto_ingreso limpiarEstilos">
+                <div class="presupuesto_ingreso--texto">INGRESOS</div>
+                <div class="derecha">
+                    <div class="presupuesto_ingreso--valor" id="ingresos">+ 0,00</div>
+                    <div class="presupuesto_ingreso--porcentaje">&nbsp;</div>
+                </div>
+            </div>
+
+            <div class="presupuesto_egreso limpiarEstilos">
+                <div class="presupuesto_egreso--texto">EGRESOS</div>
+                <div class="derecha">
+                    <div class="presupuesto_egreso--valor" id="egresos">- 0,00</div>
+                    <div class="presupuesto_egreso--porcentaje" id="porcentaje">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="agregar">
+        <form class="agregar_contenedor" id="forma" onsubmit="return false"> 
+            <select class="agregar_tipo rojofocus" name="tipo" id="tipo">
+                <option value="ingreso" selected>+</option>
+                <option value="egreso">-</option>
+            </select>
+
+            <input type="text" class="agregar_descripcion rojofocus" placeholder="Agregar Descripción" name="descripcion" id="descripcion">
+
+            <input type="number" class="agregar_valor rojofocus" placeholder="Valor" name="valor" id="valor" step="any">
+
+            <button class="agregar_btn" onclick="agregarDato()">
+                ✅
+            </button>
+        </form>
+    </div>
+
+    <div class="contenedor limpiarEstilos">
+        <div class="ingreso">
+            <h2 class="ingreso_titulo">Ingresos</h2>
+            <div class="ingresos_lista" id="lista-ingresos">
+            </div>
+        </div>
+
+        <div class="egreso">
+            <h2 class="egreso_titulo">Egresos</h2>
+            <div class="egresos_lista" id="lista-egresos">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/Dato.js"></script>
+    <script src="js/Ingreso.js"></script>
+    <script src="js/Egreso.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
